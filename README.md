@@ -1,32 +1,97 @@
-# Margin Notes: full stack blog
+# Margin Notes – Full-Stack Blog Management Website
 
-**Stack:** Node.js, Express, SQLite (built into Node), HTML/CSS/JavaScript.
+Margin Notes is a full-stack blog management application that allows users to create, explore, manage, and publish blog posts. It provides user authentication, profile management, category-based filtering, and secure post management.
 
-## Run
-Needs Node.js 22.13 or newer.
+## Tech Stack
 
-    npm install
-    npm start
+**Frontend**
+- HTML5
+- CSS3
+- JavaScript
 
-Open http://localhost:3000, create an account, and publish a post.
+**Backend**
+- Node.js
+- Express.js
 
-## API
-| Method | Endpoint | Login | Purpose |
+**Database**
+- SQLite (`node:sqlite`)
+
+## Features
+
+### User Authentication
+- User registration and login.
+- Secure password hashing.
+- Token-based session authentication.
+- Logout functionality.
+
+### Blog Management
+- Create, read, update, and delete blog posts.
+- Only post owners can edit or delete their posts.
+- View individual blog details.
+- Manage personal blog posts.
+
+### Explore and Search
+- Browse blog posts.
+- Search blogs by text.
+- Filter posts by category.
+- Pagination for blog listings.
+
+### User Profile
+- View profile information.
+- Edit full name and mobile number.
+- Email address remains read-only.
+
+### Validation and Security
+- Password hashing using salted scrypt.
+- Hashed session tokens with a 7-day expiry.
+- Parameterized SQL queries.
+- HTML output escaping.
+- Server-side input validation.
+- Authorization checks for post ownership.
+- Error handling for invalid requests.
+
+## API Documentation
+
+| Method | Endpoint | Access | Purpose |
 |---|---|---|---|
-| POST | /api/register, /api/login | No | Get a session token |
-| POST | /api/logout | Yes | End the session |
-| GET | /api/posts?page=1&q=text | No | List and search |
-| GET | /api/posts/:id | No | Post details |
-| POST | /api/posts | Yes | Create |
-| PUT | /api/posts/:id | Author | Edit |
-| DELETE | /api/posts/:id | Author | Delete |
+| POST | `/api/register` | Public | Register a user |
+| POST | `/api/login` | Public | Authenticate a user |
+| GET | `/api/me` | Login required | Get current user |
+| PUT | `/api/me` | Login required | Update profile |
+| POST | `/api/logout` | Login required | End session |
+| GET | `/api/posts` | Public | List and search posts |
+| GET | `/api/posts/:id` | Public | Get post details |
+| GET | `/api/my-posts` | Login required | Get user's posts |
+| POST | `/api/posts` | Login required | Create a post |
+| PUT | `/api/posts/:id` | Post owner | Update a post |
+| DELETE | `/api/posts/:id` | Post owner | Delete a post |
 
-Send the token as `Authorization: Bearer <token>`.
+Authenticated requests use:
 
-## Database
-`users`, `sessions`, `posts` (posts.author_id references users.id). Created in `blog.db` on first run.
+`Authorization: Bearer <token>`
 
-## Security and validation
-Passwords are salted and hashed with scrypt; session tokens are stored hashed and expire after 7 days.
-SQL uses parameters, output is HTML-escaped, and the server validates every input.
-Before deploying publicly, add HTTPS and login rate limiting.
+## Database Structure
+
+The application uses SQLite to store data locally.
+
+- `users` – user account and profile information.
+- `sessions` – hashed authentication tokens and expiry information.
+- `posts` – blog content, categories, author references, and timestamps.
+
+The `blog.db` database file is created automatically when the application starts for the first time.
+
+## Project Status
+
+The frontend, backend APIs, database integration, authentication, authorization, and core blog management workflows have been implemented and tested locally.
+
+The project has not been deployed to a live hosting platform.
+
+## Author
+
+**Surbhi Singh**
+
+GitHub: [surbhi-s08](https://github.com/surbhi-s08)
+
+## License
+
+Developed as part of an internship project to demonstrate full-stack web development skills.
