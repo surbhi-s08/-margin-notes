@@ -2,11 +2,11 @@
 
 Margin Notes is a full-stack blog management application that allows users to create, explore, manage, and publish blog posts. It provides user authentication, profile management, category-based filtering, and secure post management.
 
-#Screenshots & Images
+# Screenshots and visual representation
 
 Website screenshots and visual references are available in the following Google Drive folder:
 
-📸 View Margin Notes Screenshots
+📸 [View Margin Notes Screenshots](https://drive.google.com/drive/folders/1G_xVTwePeLluv1oWS8RXDqa4gx1kLR2K?usp=sharing)
 
 ## Tech Stack
 
