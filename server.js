@@ -4,7 +4,8 @@ const crypto = require('node:crypto');
 const path = require('node:path');
 const { DatabaseSync } = require('node:sqlite');
 
-const db = new DatabaseSync(path.join(__dirname, 'blog.db'));
+const dbPath = process.env.DB_PATH || path.join(__dirname, 'blog.db');
+const db = new DatabaseSync(dbPath);
 
 db.exec(`
 PRAGMA foreign_keys = ON;
